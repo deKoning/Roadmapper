@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmapper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Azure DevOps roadmap planner</p>
+      <h1>Roadmapper</h1>
+      <p class="lede">Capture Epics and Features, add dates, and jump straight to the work item in DevOps.</p>
+    </div>
+    <div class="badge">Initial build</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Add work</p>
+          <h2>Create a roadmap entry</h2>
+        </div>
+        <button id="reset-button" class="ghost">Reset demo data</button>
+      </div>
+      <form id="roadmap-form" class="grid">
+        <label class="field">
+          <span>Title</span>
+          <input type="text" name="title" placeholder="Modernize billing platform" required />
+        </label>
+        <label class="field">
+          <span>Work item type</span>
+          <select name="workItemType" required>
+            <option value="Epic">Epic</option>
+            <option value="Feature">Feature</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Azure organization</span>
+          <input type="text" name="azureOrg" placeholder="contoso" required />
+        </label>
+        <label class="field">
+          <span>Azure project</span>
+          <input type="text" name="azureProject" placeholder="Roadmaps" required />
+        </label>
+        <label class="field">
+          <span>Work item ID</span>
+          <input type="number" name="workItemId" placeholder="32510" min="1" required />
+        </label>
+        <label class="field">
+          <span>Owner</span>
+          <input type="text" name="owner" placeholder="Alex" />
+        </label>
+        <label class="field">
+          <span>Start date</span>
+          <input type="date" name="startDate" required />
+        </label>
+        <label class="field">
+          <span>Target date</span>
+          <input type="date" name="targetDate" required />
+        </label>
+        <label class="field field--full">
+          <span>Status</span>
+          <select name="status">
+            <option value="Planned">Planned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Blocked">Blocked</option>
+            <option value="Done">Done</option>
+          </select>
+        </label>
+        <label class="field field--full">
+          <span>Notes</span>
+          <textarea name="notes" rows="3" placeholder="Dependencies, blockers, or links to designs"></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="primary">Save to roadmap</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Schedule</p>
+          <h2>Upcoming work</h2>
+        </div>
+        <div class="summary" id="summary"></div>
+      </div>
+      <div class="table" aria-live="polite">
+        <div class="table__head">
+          <div>Title</div>
+          <div>Type</div>
+          <div>Owner</div>
+          <div>Dates</div>
+          <div>Status</div>
+          <div>Link</div>
+        </div>
+        <div id="roadmap-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Links to Azure DevOps are built automatically with your organization, project, and work item ID.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
