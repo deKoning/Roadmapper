@@ -1,0 +1,14 @@
+{
+  "name": "roadmapper",
+  "version": "0.1.0",
+  "description": "Initial web application for scheduling Azure DevOps roadmaps",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "cd public && python -m http.server 8000",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": ["roadmap", "azure-devops", "planning"],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs"
+}
